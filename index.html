@@ -479,7 +479,39 @@
   /* TESTIMONIALS */
   .testimonials { background: var(--dark); }
 
-  .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+  .testi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+
+  .testi-card-screenshot {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .testi-card-screenshot:hover { border-color: var(--purple-light); transform: translateY(-4px); box-shadow: 0 8px 32px rgba(124,58,237,0.22); }
+
+  .testi-screenshot-img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+    flex: 1;
+  }
+
+  .testi-screenshot-label {
+    padding: 0.9rem 1rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: var(--grad);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
 
   .testi-card {
     background: var(--card);
@@ -579,7 +611,7 @@
   .cta-bg {
     position: absolute;
     inset: 0;
-    background-image: url('https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=1600&auto=format&fit=crop&q=80');
+    background-image: url('Design3.gif');
     background-size: cover;
     background-position: center;
     z-index: 0;
@@ -653,8 +685,7 @@
     .hero-image-frame { max-width: 300px; aspect-ratio: 1/1; }
     .hero-badge { left: 0; }
     .about { grid-template-columns: 1fr; gap: 3rem; }
-    .why-grid, .pillars-grid, .testi-grid { grid-template-columns: 1fr; }
-    .modules-grid { grid-template-columns: 1fr 1fr; }
+    .why-grid, .pillars-grid, .testi-grid { grid-template-columns: 1fr 1fr; }    .modules-grid { grid-template-columns: 1fr 1fr; }
     .stats-bar { grid-template-columns: 1fr; gap: 1.5rem; }
   }
 
@@ -663,6 +694,7 @@
     .nav-social { display: none; }
     .hero { padding: 6rem 4% 3rem; }
     section { padding: 4rem 4%; }
+    .why-grid, .pillars-grid, .testi-grid { grid-template-columns: 1fr; }
     .modules-grid { grid-template-columns: 1fr; }
     .hero h1 { font-size: 2rem; }
     .social-card { padding: 0.8rem 1.4rem; font-size: 0.88rem; }
@@ -692,7 +724,7 @@
       <a href="https://www.youtube.com/@vividigi" target="_blank" class="social-icon" title="YouTube">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.2 3.5-6.2 3.5z"/></svg>
       </a>
-      <a href="https://www.instagram.com/vividigi" target="_blank" class="social-icon" title="Instagram">
+      <a href="https://www.instagram.com/the_vivi_digi/" target="_blank" class="social-icon" title="Instagram">
         <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.2 4.8 1.7 5 5 .1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.2 3.3-1.7 4.8-5 5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-3.3-.2-4.8-1.7-5-5C2 16.6 2 16.2 2 13s0-3.6.1-4.9c.2-3.3 1.7-4.8 5-5C8.4 2.2 8.8 2.2 12 2.2zm0-2.2C8.7 0 8.3 0 7 .1 2.7.3.3 2.7.1 7 0 8.3 0 8.7 0 12s0 3.7.1 5c.2 4.3 2.6 6.7 7 6.9 1.3.1 1.7.1 5 .1s3.7 0 5-.1c4.3-.2 6.8-2.6 7-7 .1-1.3.1-1.7.1-5s0-3.7-.1-5C23.7 2.7 21.3.3 17 .1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4A6.2 6.2 0 0 0 12 5.8zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z" fill="url(#igGrad)"/></svg>
       </a>
     </div>
@@ -716,17 +748,7 @@
 
   <div class="hero-image-wrap">
     <div class="hero-image-frame">
-      <!--
-        Replace below with your photo:
-        <img src="your-photo.jpg" alt="Vividigi">
-      -->
-      <div class="hero-img-placeholder">
-        <div class="placeholder-icon">👤</div>
-        <p style="font-size:0.82rem;margin-top:0.5rem;line-height:1.6;">
-          Add your photo here<br>
-          <code style="font-size:0.7rem;opacity:0.55">&lt;img src="photo.jpg"&gt;</code>
-        </p>
-      </div>
+      <img src="Design1.gif" alt="Vividigi">
     </div>
     <div class="hero-badge">
       <div class="badge-dot"></div>
@@ -792,14 +814,7 @@
 <section class="about fade-up" id="story">
   <div class="about-visual">
     <div class="about-img-box">
-      <!--
-        Replace with your photo:
-        <img src="about-photo.jpg" alt="Vividigi founder">
-      -->
-      <div class="about-img-ph">
-        <div style="width:70px;height:70px;border-radius:50%;background:var(--dark2);border:2px dashed rgba(124,58,237,0.3);display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 1rem">👤</div>
-        <p>Add your photo here</p>
-      </div>
+      <img src="Design2.gif" alt="Vividigi founder">
     </div>
     <div class="about-accent"></div>
   </div>
@@ -880,34 +895,45 @@
   <div class="testi-grid">
     <div class="testi-card">
       <span class="stars">⭐⭐⭐⭐⭐</span>
-      <p>"No more working weekends and long hours! Now it's time for us to enjoy our days together, and get to fly home to the Philippines whenever we want!"</p>
+      <p>"1 month into DWA and I've made back my investment cost + this! What an incredible experience this has been! I started in digital marketing in November 2023 and pivoted to DWA on Vol.2 Launch day and I thank GOD I did! If you're just starting, stay consistent! You can move mountains!! DWA is life changing 🙏🏻🥂"</p>
       <div class="testi-author">
-        <div class="author-avatar">LB</div>
+        <div class="author-avatar">NL</div>
         <div>
-          <span class="author-name">Lilibeth</span>
+          <span class="author-name">Nikki Lea</span>
           <span class="author-role">Digital Entrepreneur</span>
         </div>
       </div>
     </div>
     <div class="testi-card">
       <span class="stars">⭐⭐⭐⭐⭐</span>
-      <p>"We owned a trucking company but I was always away. Since starting this we've sold the company and now enjoy every single day together!"</p>
+      <p>"Day 1 of the pre launch only with stories and I already got 1 lead!!! This is insane to me! I seriously can not wait to see where this journey leads me. The potential is insane!"</p>
       <div class="testi-author">
-        <div class="author-avatar">PH</div>
+        <div class="author-avatar">AH</div>
         <div>
-          <span class="author-name">Paul &amp; Helena</span>
-          <span class="author-role">Former Business Owners</span>
+          <span class="author-name">Aniley Hernandez</span>
+          <span class="author-role">DWA Student</span>
         </div>
       </div>
     </div>
     <div class="testi-card">
       <span class="stars">⭐⭐⭐⭐⭐</span>
-      <p>"I started with zero experience and zero followers. The step-by-step training made everything crystal clear. This course genuinely changed my life."</p>
+      <p>"I just got my 1st Sale! 🤩 I started promoting DWA 3 days ago! I'm in shock 😲 I can't believe how fast this works — I never expected results this quickly!"</p>
       <div class="testi-author">
-        <div class="author-avatar">MR</div>
+        <div class="author-avatar">JS</div>
         <div>
-          <span class="author-name">Maria R.</span>
-          <span class="author-role">Stay-at-Home Mom</span>
+          <span class="author-name">Juanita Schvartzman</span>
+          <span class="author-role">First Sale in 3 Days</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <span class="stars">⭐⭐⭐⭐⭐</span>
+      <p>"My wife and I are concluding our first 30 days with DWA — our very first contact with the digital market — and in 30 days we reached a top of $12,000! 🎉💰 We are beyond grateful."</p>
+      <div class="testi-author">
+        <div class="author-avatar">FR</div>
+        <div>
+          <span class="author-name">Felipe Rodrigues</span>
+          <span class="author-role">$12,000 in 30 Days</span>
         </div>
       </div>
     </div>
@@ -925,7 +951,7 @@
       <svg viewBox="0 0 24 24" fill="#FF0000"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.2 3.5-6.2 3.5z"/></svg>
       Subscribe on YouTube
     </a>
-    <a href="https://www.instagram.com/vividigi" target="_blank" class="social-card">
+    <a href="https://www.instagram.com/the_vivi_digi/" target="_blank" class="social-card">
       <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.2 4.8 1.7 5 5 .1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.2 3.3-1.7 4.8-5 5-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-3.3-.2-4.8-1.7-5-5C2 16.6 2 16.2 2 13s0-3.6.1-4.9c.2-3.3 1.7-4.8 5-5C8.4 2.2 8.8 2.2 12 2.2zm0-2.2C8.7 0 8.3 0 7 .1 2.7.3.3 2.7.1 7 0 8.3 0 8.7 0 12s0 3.7.1 5c.2 4.3 2.6 6.7 7 6.9 1.3.1 1.7.1 5 .1s3.7 0 5-.1c4.3-.2 6.8-2.6 7-7 .1-1.3.1-1.7.1-5s0-3.7-.1-5C23.7 2.7 21.3.3 17 .1 15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4A6.2 6.2 0 0 0 12 5.8zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.8 1.4 1.4 0 0 0 0-2.8z" fill="url(#igGrad)"/></svg>
       Follow on Instagram
     </a>
@@ -991,7 +1017,7 @@
   <div class="footer-socials">
     <a href="https://www.youtube.com/@vividigi" target="_blank">YouTube</a>
     <span style="color:rgba(124,58,237,0.3)">|</span>
-    <a href="https://www.instagram.com/vividigi" target="_blank">Instagram</a>
+    <a href="https://www.instagram.com/the_vivi_digi/" target="_blank">Instagram</a>
     <span style="color:rgba(124,58,237,0.3)">|</span>
     <a href="https://beacons.ai/vividigi" target="_blank">Beacons</a>
   </div>
